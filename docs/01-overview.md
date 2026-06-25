@@ -44,9 +44,13 @@ Ver [10-roadmap.md](10-roadmap.md) para mejoras futuras.
 
 | Rol | Descripción | Capacidades principales |
 |-----|-------------|--------------------------|
-| **Visitante** | Usuario no autenticado | Leer artículos publicados, comentar (según configuración). |
-| **Autor** | Usuario autenticado | Crear y gestionar sus propios artículos. |
-| **Administrador** | Usuario con privilegios totales | Gestionar todos los artículos, categorías, etiquetas, comentarios y **dar de alta/baja usuarios**. |
+| **Visitante** | No autenticado (sin cuenta) | Leer artículos publicados y comentar (según configuración). |
+| **`user`** | Lector registrado | Iniciar sesión y comentar como usuario autenticado. |
+| **`author`** | Usuario que publica | Crear y gestionar sus propios artículos. |
+| **`admin`** | Privilegios totales | Gestionar todos los artículos, categorías, etiquetas, comentarios y **dar de alta/baja usuarios**. |
+
+> "Visitante" no es un rol almacenado: representa a quien navega sin cuenta. Los
+> roles persistidos en `User.role` son **`user`**, **`author`** y **`admin`**.
 
 ## Glosario
 

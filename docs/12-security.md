@@ -16,9 +16,11 @@ Ver [04-data-model.md](04-data-model.md) y [11-dependencies.md](11-dependencies.
 
 - Todo el área `/admin` está protegida por **`Admin::BaseController`** con un
   `before_action` que exige sesión.
-- Autorización **por rol** (`author` / `admin`):
-  - Un **autor** solo puede ver y editar **sus propios** artículos.
-  - El **administrador** gestiona todo el contenido y el alta/baja de usuarios.
+- Autorización **por rol** (`user` / `author` / `admin`):
+  - Un **`user`** (lector registrado) solo puede comentar autenticado; no accede
+    al panel ni crea artículos.
+  - Un **`author`** solo puede ver y editar **sus propios** artículos.
+  - El **`admin`** gestiona todo el contenido y el alta/baja de usuarios.
 - Un administrador **no puede darse de baja a sí mismo** (protección del último
   admin).
 

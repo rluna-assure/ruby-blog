@@ -22,6 +22,7 @@ probar y desplegar el proyecto.
 | [10-roadmap.md](10-roadmap.md) | Hoja de ruta y futuras mejoras. |
 | [11-dependencies.md](11-dependencies.md) | Dependencias del proyecto (gemas) y cambios respecto al Gemfile por defecto. |
 | [12-security.md](12-security.md) | Medidas de seguridad: autenticación, autorización, secretos, auditoría y recomendaciones. |
+| [13-seeds.md](13-seeds.md) | Datos iniciales (seeds): roles, usuarios por defecto y datos de ejemplo. |
 
 ## Resumen rápido
 

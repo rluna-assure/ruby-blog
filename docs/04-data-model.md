@@ -42,13 +42,21 @@ Autores y administradores del blog.
 | `name` | string | Nombre visible. |
 | `email` | string | Único; usado para login. |
 | `password_digest` | string | Hash de contraseña (`has_secure_password`). |
-| `role` | string/integer | `author` o `admin`. |
+| `role` | string/integer (enum) | Uno de: `user`, `author`, `admin`. |
 | `active` | boolean | Si el usuario está dado de alta (`true`) o de baja (`false`). |
 | `created_at` / `updated_at` | datetime | Timestamps. |
 
 **Relaciones:** `has_many :posts`, `has_many :comments`.
 
 > Requiere descomentar la gema `bcrypt` en el `Gemfile` para `has_secure_password`.
+
+**Roles (`role`):**
+- **`user`** — lector registrado. Puede iniciar sesión y comentar como usuario
+  autenticado; no crea artículos ni accede al panel.
+- **`author`** — además de lo anterior, crea y gestiona **sus propios** artículos
+  en el panel de administración.
+- **`admin`** — control total: gestiona todos los artículos, categorías,
+  etiquetas, comentarios y el alta/baja de usuarios.
 
 **Gestión por el administrador:** el administrador puede **dar de alta** (crear)
 y **dar de baja** usuarios. La baja se modela mediante el campo `active`
