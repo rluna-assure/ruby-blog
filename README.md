@@ -25,3 +25,7 @@ Things you may want to cover:
 
 when use CONCERN?
 ![alt text](image.png)
+
+"Zeitwerk error"  lanza cuando no igualan los nombres
+
+"DISABLE_BOOTSNAP" cache

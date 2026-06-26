@@ -1,0 +1,17 @@
+<% content_for :title, "login"%>
+
+<main class="auth">
+    <h1>Iniciar sesion</h1>
+
+    <%= form_with url: login_path, method: :post do |f| %>
+    <p>
+        <%= f.label :email, "email" %> <br>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true %>
+    </p>
+    <p>
+        <%= f.label :password, "Password"%><br>
+        <%= f.password_field :password, autocomplete: "current-password", required: true %>
+    </p>
+    <%= f.submit "Login"%>
+    <% end %>
+</main>
