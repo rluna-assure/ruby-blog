@@ -54,7 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_26_125756) do
   create_table "comments", force: :cascade do |t|
     t.boolean "approved", default: false, null: false
     t.string "author_name"
-    t.string "body"
+    t.string "body", null: false
     t.datetime "created_at", null: false
     t.bigint "post_id", null: false
     t.datetime "updated_at", null: false
@@ -66,7 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_26_125756) do
 
   create_table "posts", force: :cascade do |t|
     t.text "body"
-    t.bigint "category_id", null: false
+    t.bigint "category_id"
     t.datetime "created_at", null: false
     t.datetime "published_at"
     t.string "slug", null: false
@@ -101,15 +101,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_26_125756) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.boolean "active", null: false
+    t.boolean "active"
     t.datetime "created_at", null: false
-    t.string "mail", null: false
+    t.string "email", null: false
     t.string "name", null: false
-    t.string "password_digest"
-    t.string "role", null: false
+    t.string "password_digest", null: false
+    t.integer "role", null: false
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_users_on_active"
-    t.index ["mail"], name: "index_users_on_mail", unique: true
+    t.index ["email"], name: "index_users_on_email", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
