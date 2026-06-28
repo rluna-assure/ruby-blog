@@ -3,7 +3,7 @@ module Sluggable
 
   included do # include directly to model
     before_validation :generate_slug
-    validate :slug, presence: true, uniqueness: true
+    validates :slug, presence: true, uniqueness: true
   end
 
   class_methods do

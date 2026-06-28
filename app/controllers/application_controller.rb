@@ -5,6 +5,9 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  # paginador
+  include Pagy::Backend
+
   helper_method :current_user, :logged_in?
 
   private

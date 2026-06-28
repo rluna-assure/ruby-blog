@@ -1,0 +1,18 @@
+<%= tag.article class: "post-card", id: dom_id(post) do %>
+  <% if post.cover_image.attached? %>
+    <%= image_tag post.cover_image.variant(resize_to_limit: [600, 400]),
+        class: "post-cover", loading: "lazy", alt: post.title %>
+  <% end %>
+
+  <h2 class="post-title"><%= link_to post.title, post_path(post) %></h2>
+
+  <p class="post-meta">
+    por <%= post.user.name %>
+    <% if post.category %>
+      · <%= link_to post.category.name, category_path(post.category) %>
+    <% end %>
+    · hace <%= time_ago_in_words(post.published_at) %>
+  </p>
+
+  <p class="post-excerpt"><%= post.excerpt %></p>
+<% end %>

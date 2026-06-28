@@ -1,0 +1,9 @@
+<%= tag.div id: "pagination",
+      data: { controller: ("infinite-scroll" if @pagy.next),
+              infinite_scroll_url_value: (@pagy.next ? url_for(request.query_parameters.merge(page: @pagy.next)) : nil) } do %>
+  <% if @pagy.next %>
+    <%= link_to "Cargar más artículos",
+          url_for(request.query_parameters.merge(page: @pagy.next)),
+          class: "load-more" %>
+  <% end %>
+<% end %>

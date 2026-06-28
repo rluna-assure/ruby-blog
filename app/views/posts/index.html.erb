@@ -1,0 +1,25 @@
+<% content_for :title, "Inicio" %>
+
+<div class="timeline-page" data-controller="theme" data-theme-target="root">
+  <header class="timeline-header">
+    <h1>Blog</h1>
+    <nav>
+      <% if logged_in? %>
+        <%= link_to "Panel", admin_root_path %>
+        <%= button_to "Salir", logout_path, method: :delete, class: "linklike" %>
+      <% else %>
+        <%= link_to "Entrar", login_path %>
+      <% end %>
+      <button type="button" class="theme-toggle" data-action="theme#toggle" title="Cambiar tema">🌓</button>
+    </nav>
+  </header>
+
+  <main id="timeline" class="timeline">
+    <%= render @posts %>
+    <% if @posts.empty? %>
+      <p class="empty">No hay artículos publicados todavía.</p>
+    <% end %>
+  </main>
+
+  <%= render "pagination" %>
+</div>

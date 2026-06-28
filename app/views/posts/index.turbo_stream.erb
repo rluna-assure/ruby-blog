@@ -1,0 +1,6 @@
+<%= turbo_stream.append "timeline" do %>
+    <% render @posts%>
+<%end%>
+<%= turbo_stream.replace "pagination" do%>
+    <%= render "pagination"%>
+<%end%>

@@ -31,6 +31,12 @@ class Post < ApplicationRecord
     scope
   end
 
+  # first 20 words
+  def excerpt
+    text = body.to_s
+    text.length > 20 ? "#{text.first(20)}...": text
+  end
+
   private
 
   def stamp_published_at
@@ -39,11 +45,5 @@ class Post < ApplicationRecord
     elsif draft?
       self.published_at = nil
     end
-  end
-
-  # first 20 words
-  def excerpt
-    text = body.to_s
-    text.length > 20 ? "#{text.first(20)}...": text
   end
 end
