@@ -1,0 +1,60 @@
+# Render Blueprint — despliegue gratuito de la app Blog (Rails 8 + PostgreSQL).
+# Crear los recursos: en https://dashboard.render.com -> New -> Blueprint,
+# apunta al repo y Render leerá este archivo.
+#
+# Notas:
+# - Solid Queue/Cache/Cable corren sobre la MISMA base de datos gratuita
+#   (las 4 *_DATABASE_URL apuntan al mismo Postgres), así no necesitas Redis
+#   ni varias bases.
+# - Los jobs (Solid Queue) corren dentro de Puma (SOLID_QUEUE_IN_PUMA=true),
+#   para usar un solo servicio en el plan gratis.
+# - RAILS_MASTER_KEY se introduce a mano en el dashboard (sync: false): es el
+#   contenido de config/master.key, que NO está versionado.
+
+databases:
+  - name: blog-db
+    plan: free
+    databaseName: blog_production
+    user: blog
+
+services:
+  - type: web
+    name: blog
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    # Arranca Puma directamente en el $PORT que asigna Render (Render ya
+    # termina TLS/HTTP2 en el borde, así que Thruster no hace falta).
+    # El docker-entrypoint detecta "./bin/rails server" y ejecuta db:prepare.
+    dockerCommand: ./bin/rails server
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: RAILS_MASTER_KEY
+        sync: false                 # pégalo a mano: contenido de config/master.key
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
+      - key: CACHE_DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
+      - key: QUEUE_DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
+      - key: CABLE_DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
+      - key: SOLID_QUEUE_IN_PUMA
+        value: "true"
+      - key: WEB_CONCURRENCY
+        value: "1"                  # 1 worker: encaja en la RAM del plan free
+      - key: RAILS_MAX_THREADS
+        value: "3"
+      - key: RAILS_LOG_LEVEL
+        value: info
+      - key: APP_HOST
+        sync: false                 # p.ej. blog-xxxx.onrender.com (para enlaces de mailer)
