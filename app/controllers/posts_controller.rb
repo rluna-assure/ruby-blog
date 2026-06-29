@@ -12,4 +12,9 @@ class PostsController < ApplicationController
         format.turbo_stream
       end
   end
+
+  def show
+    @post = Post.published.includes(:user, :category, :tags).find_by!(slug: params[:slug])
+    @comments = @post.comments.approved.includes(:user).recent_first
+  end
 end

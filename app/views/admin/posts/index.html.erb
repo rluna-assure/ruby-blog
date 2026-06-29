@@ -1,0 +1,46 @@
+<% content_for :title, "Artículos" %>
+
+<div class="page-head">
+  <h1><%= current_user.admin? ? "Todos los artículos" : "Mis artículos" %></h1>
+  <%= link_to "+ Nuevo artículo", new_admin_post_path, class: "btn" %>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <% if current_user.admin? %><th>Autor</th><% end %>
+      <th>Categoría</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+        <td><%= post.title %></td>
+        <% if current_user.admin? %><td><%= post.user.name %></td><% end %>
+        <td><%= post.category&.name || "—" %></td>
+        <td>
+          <span class="badge badge-<%= post.status %>"><%= post.published? ? "Publicado" : "Borrador" %></span>
+        </td>
+        <td><%= (post.published_at || post.created_at).strftime("%d/%m/%Y") %></td>
+        <td class="actions">
+          <%= link_to "Editar", edit_admin_post_path(post) %>
+          <%= button_to "Eliminar", admin_post_path(post), method: :delete,
+              form: { data: { turbo_confirm: "¿Eliminar este artículo y sus comentarios?" } },
+              class: "linklike danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @posts.empty? %>
+  <p class="empty">No hay artículos todavía.</p>
+<% end %>
+
+<% if @pagy.pages > 1 %>
+  <nav class="pagy-nav"><%== pagy_nav(@pagy) %></nav>
+<% end %>

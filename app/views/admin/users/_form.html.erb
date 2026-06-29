@@ -1,0 +1,32 @@
+<%= form_with model: [:admin, user] do |f| %>
+  <% if user.errors.any? %>
+    <ul class="errors">
+      <% user.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+    </ul>
+  <% end %>
+
+  <p>
+    <%= f.label :name, "Nombre" %><br>
+    <%= f.text_field :name, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :email, "Email" %><br>
+    <%= f.email_field :email, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :role, "Rol" %><br>
+    <%= f.select :role, User.roles.keys.map { |r| [r, r] }, {}, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :password, user.persisted? ? "Nueva contraseña (dejar en blanco para no cambiar)" : "Contraseña" %><br>
+    <%= f.password_field :password, class: "input", autocomplete: "new-password" %>
+  </p>
+
+  <p>
+    <%= f.submit "Guardar", class: "btn" %>
+    <%= link_to "Cancelar", admin_users_path, class: "linklike" %>
+  </p>
+<% end %>

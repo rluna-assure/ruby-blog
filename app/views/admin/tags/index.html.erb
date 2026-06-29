@@ -1,0 +1,29 @@
+<% content_for :title, "Etiquetas" %>
+
+<div class="page-head">
+  <h1>Etiquetas</h1>
+  <%= link_to "+ Nueva etiqueta", new_admin_tag_path, class: "btn" %>
+</div>
+
+<table class="table">
+  <thead>
+    <tr><th>Nombre</th><th>Slug</th><th>Artículos</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @tags.each do |tag| %>
+      <tr>
+        <td><%= tag.name %></td>
+        <td class="muted"><%= tag.slug %></td>
+        <td><%= tag.posts_count %></td>
+        <td class="actions">
+          <%= link_to "Editar", edit_admin_tag_path(tag) %>
+          <%= button_to "Eliminar", admin_tag_path(tag), method: :delete,
+              form: { data: { turbo_confirm: "¿Eliminar la etiqueta?" } }, class: "linklike danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @tags.empty? %><p class="empty">No hay etiquetas.</p><% end %>
+<% if @pagy.pages > 1 %><nav class="pagy-nav"><%== pagy_nav(@pagy) %></nav><% end %>

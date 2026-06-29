@@ -12,7 +12,7 @@ Rails.application.routes.draw do
 
   resources :categories, only: %i[show], param: :slug
   resources :tags,       only: %i[show], param: :slug
-  resources :search,     only: %i[show]
+  resource  :search,     only: %i[show]
 
   # admin
   namespace :admin do

@@ -1,0 +1,39 @@
+<% content_for :title, "Comentarios" %>
+
+<div class="page-head">
+  <h1>Moderación de comentarios</h1>
+  <nav class="filters">
+    <%= link_to "Todos", admin_comments_path, class: ("active" unless params[:filter] == "pending") %>
+    <%= link_to "Pendientes", admin_comments_path(filter: "pending"), class: ("active" if params[:filter] == "pending") %>
+  </nav>
+</div>
+
+<table class="table">
+  <thead>
+    <tr><th>Autor</th><th>Comentario</th><th>Artículo</th><th>Estado</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @comments.each do |comment| %>
+      <tr>
+        <td><%= comment.display_author %></td>
+        <td><%= truncate(comment.body, length: 80) %></td>
+        <td><%= link_to truncate(comment.post.title, length: 30), post_path(comment.post) %></td>
+        <td>
+          <span class="badge badge-<%= comment.approved? ? "published" : "draft" %>">
+            <%= comment.approved? ? "Aprobado" : "Pendiente" %>
+          </span>
+        </td>
+        <td class="actions">
+          <% unless comment.approved? %>
+            <%= button_to "Aprobar", approve_admin_comment_path(comment), method: :patch, class: "linklike" %>
+          <% end %>
+          <%= button_to "Eliminar", admin_comment_path(comment), method: :delete,
+              form: { data: { turbo_confirm: "¿Eliminar el comentario?" } }, class: "linklike danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @comments.empty? %><p class="empty">No hay comentarios.</p><% end %>
+<% if @pagy.pages > 1 %><nav class="pagy-nav"><%== pagy_nav(@pagy) %></nav><% end %>

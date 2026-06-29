@@ -1,0 +1,48 @@
+<% content_for :title, @post.title %>
+
+<article class="post-show">
+  <p class="back"><%= link_to "← Volver al inicio", root_path %></p>
+
+  <% if @post.cover_image.attached? %>
+    <%= image_tag @post.cover_image.variant(resize_to_limit: [1000, 600]),
+        class: "post-show-cover", alt: @post.title %>
+  <% end %>
+
+  <h1><%= @post.title %></h1>
+
+  <p class="post-meta">
+    por <strong><%= @post.user.name %></strong>
+    <% if @post.category %>
+      · <%= link_to @post.category.name, category_path(@post.category) %>
+    <% end %>
+    <% if @post.published_at %>
+      · <%= @post.published_at.strftime("%d/%m/%Y") %>
+      · hace <%= time_ago_in_words(@post.published_at) %>
+    <% end %>
+  </p>
+
+  <% if @post.tags.any? %>
+    <p class="post-tags">
+      <% @post.tags.each do |tag| %>
+        <%= link_to "##{tag.name}", tag_path(tag), class: "tag" %>
+      <% end %>
+    </p>
+  <% end %>
+
+  <div class="post-body"><%= simple_format(@post.body) %></div>
+
+  <section class="comments">
+    <h2>Comentarios</h2>
+
+    <div id="comments">
+      <%= render @comments %>
+      <% if @comments.empty? %>
+        <p class="empty">Sé el primero en comentar.</p>
+      <% end %>
+    </div>
+
+    <div id="comment_form">
+      <%= render "comments/form", post: @post, comment: Comment.new %>
+    </div>
+  </section>
+</article>

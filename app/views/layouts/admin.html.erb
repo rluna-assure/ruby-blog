@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) ? "#{content_for(:title)} · Admin" : "Panel" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin">
+    <header class="admin-header">
+      <a href="<%= admin_root_path %>" class="admin-brand">Panel</a>
+      <nav class="admin-nav">
+        <%= link_to "Artículos", admin_posts_path %>
+        <%= link_to "Categorías", admin_categories_path %>
+        <%= link_to "Etiquetas", admin_tags_path %>
+        <% if current_user&.admin? %>
+          <%= link_to "Comentarios", admin_comments_path %>
+          <%= link_to "Usuarios", admin_users_path %>
+        <% end %>
+        <%= link_to "Ver blog", root_path %>
+        <%= button_to "Salir", logout_path, method: :delete, class: "linklike" %>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <% flash.each do |type, message| %>
+        <div class="flash flash-<%= type %>"><%= message %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

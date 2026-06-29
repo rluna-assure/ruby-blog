@@ -1,0 +1,29 @@
+<% content_for :title, "Categorías" %>
+
+<div class="page-head">
+  <h1>Categorías</h1>
+  <%= link_to "+ Nueva categoría", new_admin_category_path, class: "btn" %>
+</div>
+
+<table class="table">
+  <thead>
+    <tr><th>Nombre</th><th>Slug</th><th>Artículos</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @categories.each do |category| %>
+      <tr>
+        <td><%= category.name %></td>
+        <td class="muted"><%= category.slug %></td>
+        <td><%= category.posts_count %></td>
+        <td class="actions">
+          <%= link_to "Editar", edit_admin_category_path(category) %>
+          <%= button_to "Eliminar", admin_category_path(category), method: :delete,
+              form: { data: { turbo_confirm: "¿Eliminar la categoría?" } }, class: "linklike danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @categories.empty? %><p class="empty">No hay categorías.</p><% end %>
+<% if @pagy.pages > 1 %><nav class="pagy-nav"><%== pagy_nav(@pagy) %></nav><% end %>

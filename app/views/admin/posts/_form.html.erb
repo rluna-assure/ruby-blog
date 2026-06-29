@@ -1,0 +1,51 @@
+<%= form_with model: [:admin, post] do |f| %>
+  <% if post.errors.any? %>
+    <ul class="errors">
+      <% post.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p>
+    <%= f.label :title, "Título" %><br>
+    <%= f.text_field :title, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :body, "Contenido" %><br>
+    <%= f.text_area :body, rows: 12, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :category_id, "Categoría" %><br>
+    <%= f.collection_select :category_id, Category.order(:name), :id, :name,
+        { include_blank: "— Sin categoría —" }, { class: "input" } %>
+  </p>
+
+  <fieldset class="tags-field">
+    <legend>Etiquetas</legend>
+    <%= f.collection_check_boxes :tag_ids, Tag.order(:name), :id, :name do |b| %>
+      <label class="check"><%= b.check_box %> <%= b.text %></label>
+    <% end %>
+    <% if Tag.none? %><span class="muted">No hay etiquetas todavía.</span><% end %>
+  </fieldset>
+
+  <p>
+    <%= f.label :status, "Estado" %><br>
+    <%= f.select :status, Post.statuses.keys.map { |s| [s == "published" ? "Publicado" : "Borrador", s] }, {}, class: "input" %>
+  </p>
+
+  <p>
+    <%= f.label :cover_image, "Imagen de portada" %><br>
+    <% if post.cover_image.attached? %>
+      <%= image_tag post.cover_image.variant(resize_to_limit: [200, 140]), class: "thumb" %>
+    <% end %>
+    <%= f.file_field :cover_image, accept: "image/*" %>
+  </p>
+
+  <p>
+    <%= f.submit "Guardar", class: "btn" %>
+    <%= link_to "Cancelar", admin_posts_path, class: "linklike" %>
+  </p>
+<% end %>

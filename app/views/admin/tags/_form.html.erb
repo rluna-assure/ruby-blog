@@ -1,0 +1,17 @@
+<%= form_with model: [:admin, tag] do |f| %>
+  <% if tag.errors.any? %>
+    <ul class="errors">
+      <% tag.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+    </ul>
+  <% end %>
+
+  <p>
+    <%= f.label :name, "Nombre" %><br>
+    <%= f.text_field :name, class: "input", autofocus: true %>
+  </p>
+
+  <p>
+    <%= f.submit "Guardar", class: "btn" %>
+    <%= link_to "Cancelar", admin_tags_path, class: "linklike" %>
+  </p>
+<% end %>

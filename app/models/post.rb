@@ -31,10 +31,10 @@ class Post < ApplicationRecord
     scope
   end
 
-  # first 20 words
+  # Resumen: primeras 20 letras del cuerpo, con "…" si hay más (doc 04 / HU-2.1).
   def excerpt
     text = body.to_s
-    text.length > 20 ? "#{text.first(20)}...": text
+    text.length > 20 ? "#{text.first(20)}…" : text
   end
 
   private

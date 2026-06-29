@@ -1,0 +1,8 @@
+<% content_for :title, "Editar artículo" %>
+
+<div class="page-head">
+  <h1>Editar artículo</h1>
+  <%= link_to "Ver", post_path(@post), class: "linklike" if @post.published? %>
+</div>
+
+<%= render "form", post: @post %>

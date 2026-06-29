@@ -1,0 +1,28 @@
+<% content_for :title, "Inicio" %>
+
+<h1>Hola, <%= current_user.name %></h1>
+<p class="muted">Rol: <%= current_user.role %></p>
+
+<div class="cards">
+  <div class="card">
+    <span class="card-num"><%= @posts_count %></span>
+    <span class="card-label"><%= current_user.admin? ? "Artículos (todos)" : "Mis artículos" %></span>
+    <%= link_to "Gestionar", admin_posts_path %>
+  </div>
+
+  <% if current_user.admin? %>
+    <div class="card">
+      <span class="card-num"><%= @pending_comments %></span>
+      <span class="card-label">Comentarios pendientes</span>
+      <%= link_to "Moderar", admin_comments_path %>
+    </div>
+
+    <div class="card">
+      <span class="card-num"><%= @users_count %></span>
+      <span class="card-label">Usuarios</span>
+      <%= link_to "Gestionar", admin_users_path %>
+    </div>
+  <% end %>
+</div>
+
+<p><%= link_to "+ Nuevo artículo", new_admin_post_path, class: "btn" %></p>

@@ -4,8 +4,11 @@
   <header class="timeline-header">
     <h1>Blog</h1>
     <nav>
+      <%= link_to "Buscar", search_path %>
       <% if logged_in? %>
-        <%= link_to "Panel", admin_root_path %>
+        <% if current_user.author? || current_user.admin? %>
+          <%= link_to "Panel", admin_root_path %>
+        <% end %>
         <%= button_to "Salir", logout_path, method: :delete, class: "linklike" %>
       <% else %>
         <%= link_to "Entrar", login_path %>
@@ -13,6 +16,12 @@
       <button type="button" class="theme-toggle" data-action="theme#toggle" title="Cambiar tema">🌓</button>
     </nav>
   </header>
+
+  <% if params[:category].present? || params[:tag].present? || params[:author].present? %>
+    <p class="search-summary timeline" style="padding-top:0">
+      Filtro activo · <%= link_to "✕ limpiar filtros", root_path %>
+    </p>
+  <% end %>
 
   <main id="timeline" class="timeline">
     <%= render @posts %>

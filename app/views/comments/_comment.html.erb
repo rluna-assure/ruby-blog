@@ -1,0 +1,7 @@
+<%= tag.div class: "comment", id: dom_id(comment) do %>
+  <p class="comment-author">
+    <strong><%= comment.display_author %></strong>
+    · hace <%= time_ago_in_words(comment.created_at) %>
+  </p>
+  <p class="comment-body"><%= simple_format(comment.body) %></p>
+<% end %>
