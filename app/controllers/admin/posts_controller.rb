@@ -40,7 +40,7 @@ module Admin
     private
 
     def set_post
-      @post = Post.find(params[:id])
+      @post = Post.find_by!(slug: params[:id])
     end
 
     # Un autor solo gestiona sus propios artículos; el admin, todos (HU-1.2).

@@ -40,7 +40,7 @@ module Admin
     private
 
     def set_tag
-      @tag = Tag.find(params[:id])
+      @tag = Tag.find_by!(slug: params[:id])
     end
 
     def tag_params
